@@ -6,6 +6,8 @@ import authRoutes from "./routes/authRoutes.js"
 import userRoutes from "./routes/userRoutes.js"
 import produitRoutes from "./routes/produitRoutes.js"
 import passwordRoutes from "./routes/passwordRoutes.js"
+import commandeRoutes from "./routes/commandeRoutes.js"
+import sellsRoutes from "./routes/sellsRoutes.js"
 import cookieParser from "cookie-parser";
 import cors from "cors"
 dotenv.config();
@@ -25,6 +27,8 @@ app.use("/api/users", authRoutes)
 app.use("/api/users", passwordRoutes)
 app.use("/api/users", userRoutes)
 app.use("/api/products", produitRoutes)
+app.use("/api/commandes",commandeRoutes)
+app.use("/api/sells", sellsRoutes);
 app.use(errorHandler)
 const startServer = async () => {
     try {

@@ -1,6 +1,6 @@
 import express from "express"
 import { validateModify } from "../validators/userValidator.js"
-import { deleteAccount, modifyInformations } from "../services/userService.js"
+import { deleteAccount, modifyInformations , getStats } from "../services/userService.js"
 import authMiddleware from "../middlewares/authMiddleware.js"
 const router = express.Router()
 router.patch("/update/:userId", authMiddleware, async (req, res, next) => {
@@ -30,6 +30,15 @@ router.delete("/delete/:userId", authMiddleware, async (req, res, next) => {
         })
     } catch (error) {
         next()
+    }
+})
+router.get("/stats/:userId",async(req,res)=>{
+    try{
+        const userId = req.params.userId;
+        const stats = await getStats(userId);
+        res.status(200).json(stats)
+    }catch(error){
+        next(error)
     }
 })
 export default router

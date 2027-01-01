@@ -79,23 +79,23 @@ const Modify: React.FC<ModifyProps> = ({ onClose }) => {
                     <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={handleModify}>
                         <div className="flex flex-col gap-1.5">
                             <label htmlFor="nom" className="text-[11px] font-medium text-gray-500">
-                                Nom
+                                Last Name
                             </label>
-                            <Input id="nom" value={isEditing ? formData.nom : user?.nom ?? ""} placeholder="Votre nom" onChange={(e) => setFormData({ ...formData, nom: e.target.value })} />
+                            <Input id="nom" value={isEditing ? formData.nom : user?.nom ?? ""} placeholder="Your last name" onChange={(e) => setFormData({ ...formData, nom: e.target.value })} />
                         </div>
 
                         <div className="flex flex-col gap-1.5">
                             <label htmlFor="prenom" className="text-[11px] font-medium text-gray-500">
-                                Prénom
+                                First Name
                             </label>
-                            <Input id="prenom" value={isEditing ? formData.prenom : user?.prenom ?? ""} placeholder="Votre prénom" onChange={(e) => setFormData({ ...formData, prenom: e.target.value })} />
+                            <Input id="prenom" value={isEditing ? formData.prenom : user?.prenom ?? ""} placeholder="Your first name" onChange={(e) => setFormData({ ...formData, prenom: e.target.value })} />
                         </div>
 
                         <div className="flex flex-col gap-1.5 sm:col-span-2">
                             <label htmlFor="email" className="text-[11px] font-medium text-gray-500">
                                 Email
                             </label>
-                            <Input id="email" type="email" value={isEditing ? formData.email : user?.email ?? ""} placeholder="email@exemple.com" onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
+                            <Input id="email" type="email" value={isEditing ? formData.email : user?.email ?? ""} placeholder="email@example.com" onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
                         </div>
 
                         <div className="flex flex-col gap-1.5">
@@ -109,7 +109,7 @@ const Modify: React.FC<ModifyProps> = ({ onClose }) => {
                             <label htmlFor="nomBoutique" className="text-[11px] font-medium text-gray-500">
                                 Shop Name
                             </label>
-                            <Input id="nomBoutique" value={isEditing ? formData.nomBoutique : user?.nomBoutique ?? ""} placeholder="Nom de la boutique" onChange={(e) => setFormData({ ...formData, nomBoutique: e.target.value })} />
+                            <Input id="nomBoutique" value={isEditing ? formData.nomBoutique : user?.nomBoutique ?? ""} placeholder="Shop name" onChange={(e) => setFormData({ ...formData, nomBoutique: e.target.value })} />
                         </div>
 
                         <div className="sm:col-span-2 flex items-center justify-end gap-2 pt-2 border-t border-gray-100 mt-2">
@@ -132,7 +132,7 @@ const Modify: React.FC<ModifyProps> = ({ onClose }) => {
                                 type="button"
                                 className="cursor-pointer  bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-4 py-2 rounded-lg shadow-sm transition-colors"
                             >
-                                Modify
+                                Edit
                             </button>
                         </div>
                     </form>

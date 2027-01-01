@@ -33,4 +33,23 @@ const deleteProduct = async (productId) => {
         result
     }
 }
-export default { addProduct, getAllProducts, deleteProduct };
+const updateProduct = async (productId,data)=>{
+   const autories = ["nom","description","prixVente","prixAchat","stockInitial"]
+   const champs ={}
+   for(const champ of autories){
+    if(data[champ]!== undefined){
+        champs[champ]=data[champ]
+    }
+   }
+   if (Object.keys(champs).length === 0) {
+        throw new Error("Veuillez renseigner au moins une information à modifier.")
+    }
+    const colonnes = Object.keys(champs)
+    const values = Object.values(champs)
+    const set = colonnes.map(col => `${col}=?`).join(",");
+    await pool.execute(`UPDATE PRODUITS SET ${set} WHERE productId=?`,[...values , productId])
+    return {
+        message : "Votre produit a été mis à jour avec succès." 
+    }
+}
+export default { addProduct, getAllProducts, deleteProduct ,updateProduct};

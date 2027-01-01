@@ -2,7 +2,9 @@ import React, { useState, type FormEvent } from "react";
 import Input from "../../components/ui/Input.tsx";
 import Button from "../../components/ui/Button.tsx";
 import { useAuth, type LoginProps } from "../../context/AuthContext.tsx";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+
 const Login: React.FC = () => {
 
     const [errors, setErrors] = useState<string>("");
@@ -13,6 +15,7 @@ const Login: React.FC = () => {
         password: "",
     });
     const { login } = useAuth();
+    const navigate = useNavigate();
 
     const handleLogin = async (e: FormEvent) => {
         e.preventDefault();
@@ -33,7 +36,6 @@ const Login: React.FC = () => {
             setIsLoading(false);
         }
     };
-
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-violet-50 px-4">
@@ -108,12 +110,22 @@ const Login: React.FC = () => {
                         {isLoading ? "Signing in..." : "Sign In"}
                     </Button>
 
-                    <p className="text-center text-xs text-slate-500">
-                        Don't have an account?{" "}
-                        <Link to="/" className="font-semibold text-violet-600 hover:text-violet-700">
-                            Create account
-                        </Link>
-                    </p>
+                    <div className="flex items-center justify-between gap-4">
+                        <p className="text-center text-xs text-slate-500">
+                            Don't have an account?{" "}
+                            <Link to="/register" className="font-semibold text-violet-600 hover:text-violet-700">
+                                Create account
+                            </Link>
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => navigate("/")}
+                            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-violet-600 hover:text-violet-700"
+                        >
+                            <ArrowLeft className="h-3.5 w-3.5" />
+                            Go back
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>

@@ -2,6 +2,7 @@ import express from "express";
 import authMiddelware from "../middlewares/authMiddleware.js";
 import uploadImage from "../utils/storeImage.js";
 import validateProduct from "../validators/productValidator.js";
+import validateUpdateProduct from "../validators/productValidator.js"
 import productService from "../services/produitService.js";
 const router = express.Router();
 router.post("/:userId", uploadImage.single("image"), authMiddelware, async (req, res, next) => {
@@ -23,7 +24,7 @@ router.post("/:userId", uploadImage.single("image"), authMiddelware, async (req,
         next(error)
     }
 })
-router.get("/:userId", async (req, res, next) => {
+router.get("/:userId", authMiddelware,async (req, res, next) => {
     try {
         const userId = req.params.userId
         const products = await productService.getAllProducts(userId)
@@ -35,7 +36,7 @@ router.get("/:userId", async (req, res, next) => {
         next(error)
     }
 })
-router.delete("/:productId", async (req, res, next) => {
+router.delete("/:productId",authMiddelware, async (req, res, next) => {
     try {
         const productId = req.params.productId;
         const product = await productService.deleteProduct(productId)
@@ -44,6 +45,25 @@ router.delete("/:productId", async (req, res, next) => {
             product
         })
     } catch (error) {
+        next(error)
+    }
+})
+router.patch("/:productId",authMiddelware,async (req,res,next)=>{
+    try{
+        const productId = req.params.productId;
+        const {error , value} = validateUpdateProduct(req.body)
+        if (error) {
+            const validateError = new Error("Validation failed")
+            validateError.status = 401;
+            validateError.details = error.details.map(d => d.message)
+            return next(validateError)
+        }
+        const product = productService.updateProduct(productId,value)
+        res.status(200).json({
+            message : product.message,
+            product
+        })
+    }catch(error){
         next(error)
     }
 })

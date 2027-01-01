@@ -46,4 +46,30 @@ const deleteAccount = async (userId) => {
         message: "Votre compte a été supprimé avec succès."
     }
 }
-export { modifyInformations, deleteAccount }
+const getStats = async (userId) => {
+    const [rows] = await pool.execute(
+        `SELECT 
+            COALESCE(SUM(prixVente), 0) AS totalRevenu,
+            COUNT(*) AS totalProducts
+         FROM PRODUITS 
+         WHERE userId = ?`,
+        [userId]
+    );
+
+    const [sells] = await pool.execute(
+        `SELECT S.*, P.nom AS nomProduit
+         FROM SELLS S
+         JOIN PRODUITS P ON S.productId = P.productId
+         WHERE S.userId = ?
+         ORDER BY S.dateVente DESC
+         LIMIT 10`,
+        [userId]
+    );
+
+    return {
+        totalRevenu: Number(rows[0].totalRevenu),
+        totalProducts: Number(rows[0].totalProducts),
+        sells
+    };
+};
+export { modifyInformations, deleteAccount , getStats }

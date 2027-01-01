@@ -86,7 +86,7 @@ const Profile: React.FC = () => {
                             className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                             <Icon d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" className="w-3.5 h-3.5" />
-                            Modify
+                            Edit
                         </button>
                     )}
                 </div>
@@ -106,7 +106,7 @@ const Profile: React.FC = () => {
                                     {user?.prenom} {user?.nom}
                                 </h2>
                                 <p className="text-xs text-gray-500 truncate">
-                                    {user?.nomBoutique || "Vendeur"}
+                                    {user?.nomBoutique || "Seller"}
                                 </p>
                             </div>
                         </div>
@@ -117,7 +117,7 @@ const Profile: React.FC = () => {
                                     <Icon d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" className="w-4 h-4" />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[11px] font-medium text-gray-400 mb-0.5">Nom</p>
+                                    <p className="text-[11px] font-medium text-gray-400 mb-0.5">Last Name</p>
                                     <p className="text-xs font-semibold text-gray-800 break-words">{user?.nom || "—"}</p>
                                 </div>
                             </div>
@@ -127,7 +127,7 @@ const Profile: React.FC = () => {
                                     <Icon d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" className="w-4 h-4" />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[11px] font-medium text-gray-400 mb-0.5">Prénom</p>
+                                    <p className="text-[11px] font-medium text-gray-400 mb-0.5">First Name</p>
                                     <p className="text-xs font-semibold text-gray-800 break-words">{user?.prenom || "—"}</p>
                                 </div>
                             </div>

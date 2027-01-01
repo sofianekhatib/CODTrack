@@ -10,12 +10,14 @@ import Commandes from "./pages/commandes/Commandes";
 import Sells from "./pages/sells/Sells";
 import Statistiques from "./pages/statistiques/Statistiques";
 import DashboardHome from "./pages/dashboard/DashboardHome";
+import Register from "./pages/auth/Register";
 
 const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register/>}/>
       <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route path="/dashboardv" element={<DashboardVendeur />}>
